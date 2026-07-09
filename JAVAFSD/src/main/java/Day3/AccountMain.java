@@ -17,5 +17,4 @@ public class AccountMain {
         System.out.println();
         System.out.println(acc2);
     }
-
 }
