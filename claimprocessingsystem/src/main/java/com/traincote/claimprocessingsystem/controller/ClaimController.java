@@ -1,7 +1,6 @@
 package com.traincote.claimprocessingsystem.controller;
 
 
-import com.traincote.claimprocessingsystem.dto.ClaimSubmissionRequest;
 import com.traincote.claimprocessingsystem.entity.Claim;
 import com.traincote.claimprocessingsystem.enums.ClaimStatus;
 import com.traincote.claimprocessingsystem.service.ClaimService;
@@ -24,7 +23,7 @@ public class ClaimController {
     }
 
     @PostMapping("/submit")
-    public Claim submitClaimWithIds(@RequestBody ClaimSubmissionRequest request) {
+    public Claim submitClaimWithIds(@RequestBody Claim request) {
         return claimService.submitClaim(request);
     }
 

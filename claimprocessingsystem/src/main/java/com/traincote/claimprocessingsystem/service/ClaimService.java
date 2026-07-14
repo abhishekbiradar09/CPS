@@ -1,6 +1,5 @@
 package com.traincote.claimprocessingsystem.service;
 
-import com.traincote.claimprocessingsystem.dto.ClaimSubmissionRequest;
 import com.traincote.claimprocessingsystem.entity.Claim;
 import com.traincote.claimprocessingsystem.enums.ClaimStatus;
 
@@ -10,8 +9,6 @@ public interface ClaimService {
 
 
     Claim submitClaim(Claim claim);
-
-    Claim submitClaim(ClaimSubmissionRequest request);
 
     List<Claim> getAllClaims();
 
