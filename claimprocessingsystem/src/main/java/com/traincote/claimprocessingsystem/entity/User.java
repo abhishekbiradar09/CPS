@@ -1,5 +1,6 @@
 package com.traincote.claimprocessingsystem.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.traincote.claimprocessingsystem.enums.Role;
 import jakarta.persistence.*;
 
@@ -16,6 +17,7 @@ public class User {
     @Column(unique = true)
     private String email;
 
+    @JsonIgnore
     private String password;
 
     @Enumerated(EnumType.STRING)

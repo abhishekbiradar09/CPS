@@ -1,6 +1,8 @@
 package com.traincote.claimprocessingsystem.service.implementation;
 
+import com.traincote.claimprocessingsystem.dto.ClaimSubmissionRequest;
 import com.traincote.claimprocessingsystem.entity.Claim;
+import com.traincote.claimprocessingsystem.entity.Policy;
 import com.traincote.claimprocessingsystem.entity.User;
 import com.traincote.claimprocessingsystem.enums.ClaimStatus;
 import com.traincote.claimprocessingsystem.enums.Role;
@@ -30,6 +32,25 @@ public class ClaimServiceImpl implements ClaimService {
     public Claim submitClaim(Claim claim) {
 
         claim.setStatus(ClaimStatus.PENDING);
+
+        return claimRepository.save(claim);
+    }
+
+    @Override
+    public Claim submitClaim(ClaimSubmissionRequest request) {
+        User customer = userRepository.findById(request.getCustomerId())
+                .orElseThrow(() -> new ResourceNotFoundException("Customer not found"));
+
+        Policy policy = policyRepository.findById(request.getPolicyId())
+                .orElseThrow(() -> new ResourceNotFoundException("Policy not found"));
+
+        Claim claim = new Claim();
+        claim.setClaimAmount(request.getClaimAmount());
+        claim.setClaimReason(request.getClaimReason());
+        claim.setClaimDate(request.getClaimDate());
+        claim.setStatus(ClaimStatus.PENDING);
+        claim.setCustomer(customer);
+        claim.setPolicy(policy);
 
         return claimRepository.save(claim);
     }
